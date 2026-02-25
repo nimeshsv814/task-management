@@ -1,10 +1,12 @@
 from pydantic import BaseModel
 
+from typing import Optional
+
 class TaskBase(BaseModel):
     title: str
     description: str
-    status: str
-    priority: str
+    status: Optional[str] = "Pending"
+    priority: Optional[str] = "Medium"
 
 class TaskCreate(TaskBase):
     pass
